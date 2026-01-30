@@ -1,0 +1,107 @@
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#c43ab1,#fad0c4);
+  font-family:Arial,sans-serif;
+}
+
+.card{
+  background:white;
+  padding:2rem;
+  border-radius:20px;
+  text-align:center;
+  width:400px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+  position:relative;
+  overflow:hidden;
+}
+
+.heart-container{
+  margin-bottom:1.5rem;
+}
+
+.heart{
+  fill:#ff4b6e;
+  animation:pulse 1.4s infinite;
+}
+
+.broken-heart{
+  fill:#666;
+  display:none;
+}
+
+.message{
+  font-size:1.5rem;
+  margin-bottom:1.5rem;
+  opacity:0;
+  transform:translateY(20px);
+}
+
+.question{
+  display:none;
+}
+
+.question.active{
+  display:block;
+}
+
+.question.active .message{
+  animation:fadeIn .6s forwards;
+}
+
+.btn-container{
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+}
+
+.btn{
+  background:hsl(348, 100%, 65%);
+  color:white;
+  border:none;
+  padding:.9rem 1.8rem;
+  border-radius:50px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+.btn.no{
+  background:#666;
+}
+
+.floating-hearts{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+@keyframes fadeIn{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-120vh)}
+}
